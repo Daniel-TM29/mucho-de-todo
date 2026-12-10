@@ -1,0 +1,44 @@
+/* ============================================================
+   Mucho de Todo — inicio.css
+   Solo lo propio del inicio (inicio.html):
+   portada con el logo, panel de cuenta a la derecha,
+   cómo comprar y envío.
+   Se carga después de base.css.
+   ============================================================ */
+
+.paso {
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  padding: 1rem;
+  background: #fff;
+}
+
+/* Envío y contacto */
+.envio { background: var(--color-fondo); border-radius: 12px; padding: 1.5rem; }
+
+.envio ul { padding-left: 1.2rem; }
+
+/* Portada: la imagen llena el recuadro y el nombre va encima, en un
+   recuadro oscuro para que se lea sobre cualquier foto. Si no hay
+   imagen (img/logo.png), se ve solo el nombre sobre el fondo gris. */
+.hero { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 320px; padding: 1rem; background: var(--color-fondo); border-radius: 12px; animation: aparecer .5s ease; }
+.hero-imagen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-texto { position: relative; z-index: 1; background: rgba(31, 41, 55, .75); color: #fff; padding: 1rem 2rem; border-radius: 12px; }
+.hero-texto h1 { font-size: 2.2rem; margin: 0; }
+/* Inicio en dos columnas: contenido a la izquierda, cuenta a la derecha */
+.inicio-layout { display: grid; grid-template-columns: 1fr 280px; gap: 2rem; align-items: start; }
+.inicio-contenido { min-width: 0; }
+.panel-cuenta {
+  position: sticky; top: 5rem;
+  border: 1px solid var(--color-borde); border-radius: 12px; padding: 1.5rem;
+  background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+.panel-cuenta h2 { font-size: 1.3rem; }
+.panel-cuenta .boton { display: block; text-align: center; margin-top: .8rem; }
+.panel-cuenta .boton-secundario { display: block; }
+@media (max-width: 700px) {
+  .inicio-layout { grid-template-columns: 1fr; }
+  .panel-cuenta { position: static; }
+  .hero { min-height: 240px; }
+  .hero h1 { font-size: 1.6rem; }
+}

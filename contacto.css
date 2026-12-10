@@ -1,0 +1,82 @@
+/* ============================================================
+   Mucho de Todo — contacto.css
+   Solo lo propio de contacto (contacto.html):
+   formulario de contacto, seguimiento de pedido
+   y encuesta de satisfacción.
+   Se carga después de base.css.
+   ============================================================ */
+
+.contacto {
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.contacto label { display: block; margin-top: 1rem; font-weight: bold; }
+
+.contacto input, .contacto select, .contacto textarea {
+  width: 100%;
+  padding: .6rem;
+  margin-top: .3rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.contacto button {
+  margin-top: 1rem;
+  background: var(--color-acento);
+  color: #fff;
+  border: none;
+  padding: .7rem 1.4rem;
+  border-radius: 999px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Seguimiento de pedido y encuesta (relación con el cliente) */
+    .seguimiento, .encuesta {
+      border: 1px solid var(--color-borde);
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: #fff;
+    }
+
+.seguimiento label, .encuesta label { display: block; margin-top: 1rem; font-weight: bold; }
+
+.seguimiento input, .encuesta textarea {
+      width: 100%; padding: .6rem; margin-top: .3rem;
+      border: 1px solid var(--color-borde); border-radius: 8px; font: inherit;
+    }
+
+.seguimiento button, .encuesta button {
+      margin-top: 1rem; background: var(--color-acento); color: #fff;
+      border: none; padding: .7rem 1.4rem; border-radius: 999px; font-weight: bold; cursor: pointer;
+    }
+
+#resultado-pedido { margin-top: 1rem; }
+
+.pedido { background: var(--color-fondo); border: 1px solid var(--color-borde); border-radius: 12px; padding: 1rem; }
+
+.pedido ul, .pedido ol { padding-left: 1.2rem; }
+
+.pedido p { margin-bottom: .3rem; }
+
+.pedido-error { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 8px; padding: .7rem; }
+
+.pasos-pedido { list-style: none; padding-left: 0; margin: .5rem 0; }
+
+.pasos-pedido li { color: #9ca3af; }
+
+.pasos-pedido li.hecho { color: #15803d; font-weight: bold; }
+
+.estrellas { display: flex; gap: .3rem; margin-top: .5rem; }
+
+.estrellas button {
+      background: none; border: none; font-size: 2rem; line-height: 1;
+      color: #d1d5db; cursor: pointer; padding: 0; margin: 0;
+    }
+
+.estrellas button.activa { color: #f59e0b; }
+
+#mensaje-encuesta, #mensaje-contacto { margin-top: 1rem; font-weight: bold; color: #15803d; }

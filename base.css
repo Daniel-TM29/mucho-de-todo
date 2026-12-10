@@ -1,0 +1,431 @@
+/* ============================================================
+   Mucho de Todo — base.css
+   Estilos COMUNES a todas las páginas (inicio, catálogo, contacto,
+   login, detalle y legales).
+   Se carga primero; cada página suma su propio archivo después.
+   ------------------------------------------------------------
+   Colores: cámbialos aquí, en :root, y cambian en toda la tienda.
+   ============================================================ */
+
+:root {
+  --color-principal: #1f2937;
+  --color-acento: #0e7490;
+  --color-fondo: #f3f4f6;
+  --color-texto: #222222;
+  --color-borde: #dddddd;
+  --ancho-max: 960px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--color-texto);
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--color-acento); }
+
+/* Encabezado y pie, iguales en tienda y detalle */
+header { background: var(--color-principal); color: #fff; padding: 1rem; }
+header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+header a { color: #fff; text-decoration: none; margin-left: 1rem; }
+header a:hover { text-decoration: underline; }
+
+main { max-width: var(--ancho-max); margin: 0 auto; padding: 1rem; }
+
+footer {
+  background: var(--color-principal);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin-top: 2rem;
+}
+
+/* Botones (los usa la tienda y el detalle) */
+.boton {
+  display: inline-block;
+  background: var(--color-acento);
+  color: #fff;
+  padding: .7rem 1.4rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+.boton:hover { opacity: .9; }
+.boton-secundario {
+  background: #fff;
+  color: var(--color-acento);
+  border: 1px solid var(--color-acento);
+}
+
+/* Etiqueta, precio y stock (los usan tienda y detalle) */
+.tag {
+  display: inline-block;
+  background: #e5e7eb;
+  border-radius: 999px;
+  padding: .1rem .6rem;
+  font-size: .85rem;
+}
+.price { font-weight: bold; color: var(--color-acento); }
+.stock { color: #15803d; font-weight: bold; }
+
+    /* Pie: redes sociales, botón de legales y enlaces legales */
+    footer .pie-redes { margin-bottom: .8rem; }
+    footer .pie-redes a { color: #fff; margin-left: .8rem; }
+    footer .boton-legal { margin: .3rem 0 .8rem; }
+    footer .enlaces-legales { font-size: .9rem; margin-bottom: .8rem; }
+    footer .enlaces-legales a { color: #fff; }
+    footer p { margin-bottom: .4rem; }
+
+    /* Botón flotante de WhatsApp, abajo a la derecha */
+    .whatsapp-flotante {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      width: 3.4rem;
+      height: 3.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #25d366;
+      color: #fff;
+      font-size: 1.8rem;
+      text-decoration: none;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+      z-index: 70;
+    }
+    .whatsapp-flotante:hover { transform: scale(1.05); }
+
+/* Carrito, pago y avisos (antes en tienda.css) */
+
+/* El encabezado de la tienda se queda fijo al bajar */
+header { position: sticky; top: 0; }
+/* La barra queda por encima de las imágenes (portada y productos) y se
+   esconde al bajar / vuelve al subir (ver el JS de cada página) */
+header { z-index: 30; transition: transform .3s ease; }
+header.oculto { transform: translateY(-100%); }
+
+
+section { padding: 2rem 0; }
+
+h2 { margin-bottom: .5rem; font-size: 1.6rem; }
+
+section > p { margin-bottom: 1rem; }
+
+/* Rejilla y tarjetas */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* Botón del carrito en el encabezado */
+.boton-carrito {
+  background: var(--color-acento);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: .5rem 1rem;
+  font-weight: bold;
+  font-size: .95rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  white-space: nowrap;
+}
+
+.boton-carrito:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 0, 0, .35); }
+
+/* ===== Carrito: panel lateral ===== */
+/* Fondo oscuro detrás del panel */
+.carrito-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 41, 55, .5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+  z-index: 40;
+}
+
+.carrito-overlay.abierto { opacity: 1; pointer-events: auto; }
+
+/* El panel: se desliza desde la derecha, con sombra fuerte para
+   que se diferencie de la página */
+.carrito-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: min(420px, 92vw);
+  background: #fff;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, .25);
+  transform: translateX(105%);
+  transition: transform .3s ease;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.carrito-panel.abierto { transform: translateX(0); }
+
+.carrito-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid var(--color-borde);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+  z-index: 1;
+}
+
+.carrito-header h2 { margin: 0; font-size: 1.4rem; }
+
+.carrito-cerrar {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--color-borde);
+  background: #fff;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+}
+
+.carrito-cerrar:hover { background: var(--color-fondo); }
+
+/* Contenido del panel */
+.carrito { padding: 1.5rem; flex: 1; }
+
+.carrito > p { margin-bottom: 1rem; }
+
+/* Cada producto, en su propia tarjeta con sombra */
+.carrito-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .8rem 1rem;
+  margin-bottom: .7rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .1);
+  flex-wrap: wrap;
+}
+
+.carrito-item strong { display: block; }
+
+/* Foto del producto dentro del carrito */
+.carrito-foto {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  background: #e5e7eb;
+  flex-shrink: 0;
+}
+
+.carrito-info { flex: 1; min-width: 8rem; }
+
+/* Controles de cantidad: botones cuadrados, iguales y simétricos */
+.cantidad { display: flex; align-items: center; gap: .4rem; flex-shrink: 0; }
+
+.cantidad button {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--color-borde);
+  background: #fff;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+}
+
+.cantidad button:hover { background: var(--color-fondo); }
+
+.cantidad span { min-width: 1.5rem; text-align: center; font-weight: bold; }
+
+.quitar {
+  height: 2rem;
+  min-width: 4.6rem;
+  padding: 0 .8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1px solid #fca5a5;
+  background: #fff;
+  color: #991b1b;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+}
+
+.quitar:hover { background: #fee2e2; }
+
+/* Totales, en su propio recuadro */
+.totales {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+  text-align: right;
+}
+
+.totales p { margin: .2rem 0; }
+
+.total-final { font-size: 1.3rem; font-weight: bold; }
+
+/* Los dos botones de abajo: mismo tamaño, uno debajo del otro,
+   con sombra para que resalten */
+.acciones-carrito {
+  display: grid;
+  gap: .6rem;
+  margin-top: 1rem;
+}
+
+.acciones-carrito .boton {
+  width: 100%;
+  padding: .8rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+}
+
+.acciones-carrito .boton:hover { transform: translateY(-1px); }
+
+.confirmacion {
+  display: none;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.6rem; }
+  header nav { justify-content: center; text-align: center; }
+}
+
+/* Aviso "agregado al carrito": aparece abajo y se va solo */
+.aviso-carrito {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translate(-50%, 150%);
+  background: var(--color-principal);
+  color: #fff;
+  padding: .8rem 1.4rem;
+  border-radius: 999px;
+  font-weight: bold;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+  opacity: 0;
+  transition: transform .3s ease, opacity .3s ease;
+  z-index: 60;
+  pointer-events: none;
+  max-width: 92vw;
+  text-align: center;
+}
+
+.aviso-carrito.visible { transform: translate(-50%, 0); opacity: 1; }
+
+/* El botón del carrito "late" cuando se agrega algo */
+@keyframes latido {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.15); }
+  60% { transform: scale(.95); }
+  100% { transform: scale(1); }
+}
+
+.boton-carrito.agregado { animation: latido .5s ease; }
+
+/* Pago: formulario de compra simulada dentro del panel */
+.checkout { margin-top: 1rem; }
+
+.checkout h3 { font-size: 1.1rem; margin: 1rem 0 .3rem; }
+
+.checkout label { display: block; font-weight: bold; font-size: .9rem; margin-top: .7rem; }
+
+.checkout input[type="text"], .checkout input[type="email"], .checkout input[type="tel"] { width: 100%; padding: .6rem; margin-top: .2rem; border: 1px solid var(--color-borde); border-radius: 8px; font: inherit; }
+
+.checkout .metodo-pago label { display: flex; align-items: center; gap: .5rem; font-weight: normal; margin-top: .4rem; }
+
+.checkout .metodo-pago input { accent-color: var(--color-acento); }
+
+.checkout label.guardar-datos { display: flex; align-items: center; gap: .5rem; font-weight: normal; margin-top: 1rem; }
+
+.checkout label.guardar-datos input { accent-color: var(--color-acento); }
+
+.total-pagar { font-size: 1.2rem; font-weight: bold; text-align: right; margin-top: 1rem; }
+
+.checkout-error { display: none; background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 8px; padding: .7rem; margin-top: 1rem; }
+
+/* Navegación por páginas (botones de arriba) */
+.marca { color: #fff; text-decoration: none; font-weight: bold; font-size: 1.1rem; margin-left: 0; }
+.marca:hover { text-decoration: none; }
+.nav-paginas { display: flex; gap: .5rem; flex-wrap: wrap; }
+.boton-nav {
+  display: inline-block; padding: .5rem 1rem; border-radius: 999px;
+  color: #fff; text-decoration: none; font-weight: bold;
+  border: 1px solid rgba(255, 255, 255, .4); margin-left: 0;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.boton-nav:hover { background: rgba(255, 255, 255, .15); text-decoration: none; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, .25); }
+.boton-nav:active { transform: scale(.97); }
+.boton-nav.activo { background: #fff; color: var(--color-acento); border-color: #fff; }
+/* Cuenta: apartado a la derecha del encabezado */
+.nav-derecha { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.cuenta { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+.boton-cuenta {
+  display: inline-block; padding: .45rem .9rem; border-radius: 999px;
+  background: #fff; color: var(--color-acento); font-weight: bold;
+  text-decoration: none; border: 1px solid #fff; cursor: pointer;
+  font: inherit; font-size: .9rem; margin-left: 0;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.boton-cuenta.secundario { background: transparent; color: #fff; }
+.boton-cuenta:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, .25); }
+.boton-cuenta:active { transform: scale(.97); }
+#cuenta-usuario button {
+  background: transparent; border: 1px solid rgba(255, 255, 255, .6); color: #fff;
+  border-radius: 999px; padding: .3rem .7rem; cursor: pointer; font: inherit; font-size: .85rem;
+}
+/* Animaciones: botones, tarjetas y entrada de la página */
+@keyframes aparecer { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+main { animation: aparecer .4s ease; }
+.boton, .agregar, .boton-carrito, .contacto button, .seguimiento button, .encuesta button {
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, opacity .2s ease;
+}
+.boton:hover, .agregar:hover, .boton-carrito:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, .25); }
+.boton:active, .agregar:active, .boton-carrito:active { transform: scale(.97); }

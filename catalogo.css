@@ -1,0 +1,54 @@
+/* ============================================================
+   Mucho de Todo — catalogo.css
+   Solo lo propio del catálogo (catalogo.html):
+   rejilla de productos y tarjetas.
+   Se carga después de base.css.
+   ============================================================ */
+
+.card {
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.card img { width: 100%; height: 180px; object-fit: cover; background: #e5e7eb; }
+
+.card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  flex: 1;
+}
+
+.card h3 { font-size: 1.1rem; }
+
+.price { font-size: 1.25rem; }
+
+.stock { font-size: .9rem; }
+
+.producto-link { text-decoration: none; color: inherit; display: block; }
+
+.producto-link:hover h3 { text-decoration: underline; }
+
+.agregar {
+  margin-top: auto;
+  background: var(--color-acento);
+  color: #fff;
+  border: none;
+  padding: .6rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.agregar:hover { opacity: .9; }
+
+/* Tarjetas con animación al pasar el cursor */
+.card { transition: transform .25s ease, box-shadow .25s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0, 0, 0, .15); }
+.card img { transition: transform .3s ease; }
+.card:hover img { transform: scale(1.03); }
