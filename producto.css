@@ -1,0 +1,68 @@
+/* ============================================================
+   Mucho de Todo — producto.css
+   Solo lo propio del detalle de producto (producto.html):
+   la vista de detalle y los productos relacionados.
+   Se carga después de base.css.
+   ============================================================ */
+
+.boton { margin-right: .5rem; }
+
+.detalle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 2rem 0;
+}
+.detalle img { width: 100%; border-radius: 12px; background: #e5e7eb; }
+
+.tag { margin-bottom: .5rem; }
+.price { font-size: 1.6rem; margin: .5rem 0; }
+
+.detalle ul { padding-left: 1.2rem; margin: .5rem 0 1rem; }
+
+.cantidad { display: flex; align-items: center; gap: .5rem; margin: 1rem 0; }
+.cantidad button {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--color-borde);
+  background: #fff;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+}
+.cantidad button:hover { background: var(--color-fondo); }
+#cantidad { min-width: 1.5rem; text-align: center; font-weight: bold; }
+
+/* Aviso "agregado al carrito": aparece abajo y se va solo */
+.aviso-carrito {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translate(-50%, 150%);
+  background: var(--color-principal);
+  color: #fff;
+  padding: .8rem 1.4rem;
+  border-radius: 999px;
+  font-weight: bold;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+  opacity: 0;
+  transition: transform .3s ease, opacity .3s ease;
+  z-index: 60;
+  pointer-events: none;
+  max-width: 92vw;
+  text-align: center;
+}
+.aviso-carrito.visible { transform: translate(-50%, 0); opacity: 1; }
+
+.relacionados { padding: 2rem 0; }
+.relacionados a { display: block; padding: .5rem 0; }
+
+@media (max-width: 600px) {
+  .detalle { grid-template-columns: 1fr; }
+}

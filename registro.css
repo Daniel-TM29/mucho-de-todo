@@ -1,0 +1,29 @@
+/* ============================================================
+   Mucho de Todo — registro.css
+   Solo lo propio de crear cuenta (registro.html):
+   el formulario centrado, igual que el login.
+   Se carga después de base.css.
+   ============================================================ */
+
+
+    /* Misma paleta que index.html: cámbiala en :root si quieres. */
+    :root {
+      --color-principal: #1f2937;
+      --color-acento: #0e7490;
+      --color-fondo: #f3f4f6;
+      --color-texto: #222222;
+      --color-borde: #dddddd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, Arial, sans-serif; line-height: 1.6; color: var(--color-texto); background: var(--color-fondo); min-height: 100vh; display: flex; flex-direction: column; }
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .login { background: #fff; border: 1px solid var(--color-borde); border-radius: 16px; padding: 2rem; width: 100%; max-width: 420px; }
+    .login h1 { font-size: 1.8rem; text-align: center; }
+    .login p { text-align: center; margin: .5rem 0 1.5rem; }
+    label { display: block; margin-top: 1rem; font-weight: bold; }
+    input { width: 100%; padding: .7rem; margin-top: .3rem; border: 1px solid var(--color-borde); border-radius: 8px; font: inherit; }
+    button { width: 100%; margin-top: 1.5rem; background: var(--color-acento); color: #fff; border: none; padding: .8rem; border-radius: 999px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+    button:hover { opacity: .9; }
+    .error { display: none; background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 8px; padding: .7rem; margin-top: 1rem; }
+    .aviso { display: none; background: #dcfce7; border: 1px solid #86efac; border-radius: 12px; padding: .7rem; margin-top: 1rem; }
+    footer { background: var(--color-principal); color: #fff; text-align: center; padding: 1rem; }

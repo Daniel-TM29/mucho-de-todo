@@ -1,0 +1,38 @@
+/* ============================================================
+   Mucho de Todo — legal.css
+   Solo lo propio de la página de legales (legal.html):
+   nota de demostración, índice y secciones.
+   Se carga después de base.css.
+   ============================================================ */
+
+.legal h1 { font-size: 2rem; margin-bottom: 1rem; }
+.legal section { padding: 1.5rem 0; border-top: 1px solid var(--color-borde); }
+.legal section:first-of-type { border-top: none; }
+.legal h2 { margin-bottom: .5rem; font-size: 1.4rem; }
+.legal ul { padding-left: 1.2rem; }
+.legal p { margin-bottom: .6rem; }
+
+.nota-demo {
+  background: #fef9c3;
+  border: 1px solid #fde047;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.indice-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+.indice-legal a {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid var(--color-acento);
+  border-radius: 999px;
+  padding: .4rem .9rem;
+  text-decoration: none;
+  font-size: .9rem;
+}
+.indice-legal a:hover { background: var(--color-fondo); }
