@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mucho de Todo — Tienda local</title>
+  <meta name="description" content="Mucho de Todo es una tienda virtual local de termos, mochilas y ropa deportiva, con stock visible y entrega rápida en Tlalnepantla y zona norte.">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/inicio.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="marca" href="inicio.html">Mucho de Todo</a>
+      <div class="nav-paginas">
+        <a class="boton-nav activo" href="inicio.html">Inicio</a>
+        <a class="boton-nav" href="catalogo.html">Catálogo</a>
+        <a class="boton-nav" href="contacto.html">Contacto</a>
+      </div>
+      <div class="nav-derecha">
+        <button class="boton-carrito" type="button" onclick="abrirCarrito()">Carrito (<span id="contador-carrito">0</span>)</button>
+        <span class="cuenta">
+          <span id="cuenta-invitado">
+            <a class="boton-cuenta secundario" href="index.html">Iniciar sesión</a>
+            <a class="boton-cuenta" href="registro.html">Crear cuenta</a>
+          </span>
+          <span id="cuenta-usuario" style="display: none;">
+            Hola, <span id="nombre-usuario">invitado</span>
+            <button type="button" onclick="cerrarSesion()">Cerrar sesión</button>
+          </span>
+        </span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="inicio-layout">
+      <div class="inicio-contenido">
+        <section class="hero">
+          <img class="hero-imagen" src="img/fondo.mdt.jpg" alt="" onerror="this.style.display='none'">
+          <div class="hero-texto">
+            <h1>Mucho de Todo</h1>
+          </div>
+        </section>
+
+    <section>
+      <h2>¿Cómo comprar?</h2>
+      <div class="grid">
+        <article class="paso">
+          <h3>1. Elige tu producto</h3>
+          <p>Revisa el catálogo, el precio y la disponibilidad.</p>
+        </article>
+        <article class="paso">
+          <h3>2. Agrégalo al carrito</h3>
+          <p>Selecciona los artículos y revisa tu carrito con el total y el envío.</p>
+        </article>
+        <article class="paso">
+          <h3>3. Simula tu compra</h3>
+          <p>Confirma tu pedido. Pago simulado por Mercado Pago o transferencia.</p>
+        </article>
+      </div>
+    </section>
+    <section id="nosotros">
+      <h2>Nosotros</h2>
+      <p>Mucho de Todo es una tienda virtual local (B2C) para jóvenes. Vendemos directamente al consumidor, comprando a mayoreo y vendiendo a menudeo, con combos y ofertas de temporada para que la mercancía rote.</p>
+      <p>Nuestra ventaja es la inmediatez: en vez de esperar 3 a 15 días hábiles como en plataformas internacionales, entregamos rápido y de forma local, con el stock visible para que puedas ver y elegir sin tener que preguntar y esperar confirmación.</p>
+      <p>Atendemos por redes sociales y grupos de compraventa, y empezamos en Tlalnepantla, El Rosario, Los Reyes, Atizapán y Naucalpan.</p>
+    </section>
+    <section id="envio">
+      <div class="envio">
+        <h2>Envío</h2>
+        <p>Envío local estimado: <strong>$50–$60</strong>. Envío gratis desde 2 piezas o $700.</p>
+        <p>Zonas de entrega:</p>
+        <ul>
+          <li>Tlalnepantla</li>
+          <li>El Rosario</li>
+          <li>Los Reyes</li>
+          <li>Atizapán</li>
+          <li>Naucalpan</li>
+        </ul>
+      </div>
+    </section>
+      </div>
+      <aside class="panel-cuenta">
+        <div id="panel-invitado">
+          <h2>Tu cuenta</h2>
+          <p>Entra para comprar más rápido o crea tu cuenta.</p>
+          <a class="boton" href="index.html">Iniciar sesión</a>
+          <a class="boton boton-secundario" href="registro.html">Crear cuenta</a>
+        </div>
+        <div id="panel-usuario" style="display: none;">
+          <h2>Hola, <span id="nombre-panel">invitado</span></h2>
+          <p>Ya tienes sesión iniciada.</p>
+          <button class="boton" type="button" onclick="abrirCarrito()">Ver carrito</button>
+          <button class="boton boton-secundario" type="button" onclick="cerrarSesion()">Cerrar sesión</button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ===== CARRITO: panel lateral, fuera de la página principal =====
+       Se abre con el botón "Carrito" del encabezado, o con el enlace
+       "Ver carrito" del detalle (catalogo.html#carrito). -->
+  <div class="carrito-overlay" id="carrito-overlay" onclick="cerrarCarrito()"></div>
+  <aside class="carrito-panel" id="carrito-panel" aria-label="Carrito de compras">
+    <div class="carrito-header">
+      <h2>Tu carrito</h2>
+      <button class="carrito-cerrar" type="button" onclick="cerrarCarrito()" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="carrito">
+      <p>Aquí ves los productos que seleccionaste. Puedes cambiar la cantidad o quitarlos antes de realizar tu compra.</p>
+      <div id="lista-carrito">
+        <p>Tu carrito está vacío. Agrega un producto para empezar.</p>
+      </div>
+      <div class="totales" id="totales" style="display: none;">
+        <p>Subtotal: <span id="subtotal">$0</span></p>
+        <p>Envío: <span id="envio-costo">$0</span></p>
+        <p class="total-final">Total: <span id="total">$0</span></p>
+        <p><small>Envío gratis desde 2 piezas o $700. Si no, el envío es de $55.</small></p>
+        <div class="acciones-carrito">
+          <button class="boton" type="button" onclick="mostrarCheckout()">Realizar compra</button>
+          <button class="boton boton-secundario" type="button" onclick="vaciarCarrito()">Vaciar carrito</button>
+        </div>
+      </div>
+      <!-- ===== PAGO: formulario de compra simulada ===== -->
+      <div class="checkout" id="checkout" style="display: none;">
+        <h3>Completa tu compra</h3>
+        <div class="checkout-error" id="checkout-error"></div>
+
+        <h3>Contacto</h3>
+        <label for="ck-nombre">Nombre completo</label>
+        <input id="ck-nombre" type="text" autocomplete="name">
+        <label for="ck-correo">Correo electrónico</label>
+        <input id="ck-correo" type="email" autocomplete="email">
+        <label for="ck-telefono">Teléfono</label>
+        <input id="ck-telefono" type="tel" autocomplete="tel" placeholder="55 1234 5678">
+
+        <h3>Dirección de envío</h3>
+        <label for="ck-calle">Calle y número</label>
+        <input id="ck-calle" type="text" autocomplete="street-address">
+        <label for="ck-colonia">Colonia</label>
+        <input id="ck-colonia" type="text">
+        <label for="ck-ciudad">Municipio / Ciudad</label>
+        <input id="ck-ciudad" type="text">
+        <label for="ck-cp">Código postal</label>
+        <input id="ck-cp" type="text" inputmode="numeric" maxlength="5" placeholder="54000">
+
+        <h3>Método de pago</h3>
+        <div class="metodo-pago">
+          <label><input type="radio" name="metodo-pago" value="Tarjeta" checked onchange="actualizarMetodoPago()"> Tarjeta (débito o crédito)</label>
+          <label><input type="radio" name="metodo-pago" value="Mercado Pago" onchange="actualizarMetodoPago()"> Mercado Pago</label>
+          <label><input type="radio" name="metodo-pago" value="Transferencia" onchange="actualizarMetodoPago()"> Transferencia</label>
+          <label><input type="radio" name="metodo-pago" value="Efectivo" onchange="actualizarMetodoPago()"> Efectivo al recibir</label>
+        </div>
+        <div id="datos-tarjeta">
+          <label for="ck-tarjeta">Número de tarjeta</label>
+          <input id="ck-tarjeta" type="text" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242">
+          <label for="ck-vencimiento">Vencimiento (MM/AA)</label>
+          <input id="ck-vencimiento" type="text" maxlength="5" placeholder="12/28">
+          <label for="ck-cvv">CVV</label>
+          <input id="ck-cvv" type="text" inputmode="numeric" maxlength="4" placeholder="123">
+        </div>
+
+        <label class="guardar-datos"><input id="ck-guardar" type="checkbox"> Guardar mis datos para la próxima compra</label>
+
+        <p class="total-pagar">Total a pagar: <span id="checkout-total">$0</span></p>
+        <div class="acciones-carrito">
+          <button class="boton" type="button" onclick="confirmarCompra()">Confirmar compra</button>
+          <button class="boton boton-secundario" type="button" onclick="volverAlCarrito()">Volver al carrito</button>
+          <button class="boton boton-secundario" type="button" onclick="restablecerDatosEjemplo()">Restablecer datos de ejemplo</button>
+        </div>
+      </div>
+      <div class="confirmacion" id="confirmacion"></div>
+    </div>
+  </aside>
+  <footer>
+    <div class="pie-redes">
+      <span>Síguenos:</span>
+      <a href="https://www.instagram.com/muchodetodo" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/muchodetodo" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@muchodetodo" target="_blank" rel="noopener">TikTok</a>
+    </div>
+    <p><a class="boton boton-legal" href="legal.html" target="_blank" rel="noopener">Legales y privacidad</a></p>
+    <p class="enlaces-legales">
+      <a href="legal.html#aviso" target="_blank" rel="noopener">Aviso de privacidad</a> ·
+      <a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a> ·
+      <a href="legal.html#devoluciones" target="_blank" rel="noopener">Políticas de compra o devolución</a> ·
+      <a href="legal.html#datos" target="_blank" rel="noopener">Tratamiento de datos personales</a>
+    </p>
+    <p>© 2026 Mucho de Todo — Tlalnepantla y zona norte</p>
+  </footer>
+  <a class="whatsapp-flotante" href="https://wa.me/525525750330?text=Hola%20Mucho%20de%20Todo%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20producto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
+  <div class="aviso-carrito" id="aviso-carrito" role="status"></div>
+  <script>
+    // ===== CUENTA (sin bloqueo) =====
+    // Ya no hay inicio de sesión obligatorio: la tienda se ve sin
+    // entrar, y la cuenta vive en un apartado a la derecha (en el
+    // encabezado y en el panel de inicio). La sesión se guarda en
+    // localStorage, así vale para todas las pestañas.
+    function actualizarCuenta() {
+      var usuario = localStorage.getItem('mdt_usuario');
+      var invitado = document.getElementById('cuenta-invitado');
+      var conSesion = document.getElementById('cuenta-usuario');
+      if (invitado) invitado.style.display = usuario ? 'none' : '';
+      if (conSesion) conSesion.style.display = usuario ? '' : 'none';
+      var nombre = document.getElementById('nombre-usuario');
+      if (nombre && usuario) nombre.textContent = usuario;
+      var panelInvitado = document.getElementById('panel-invitado');
+      var panelUsuario = document.getElementById('panel-usuario');
+      if (panelInvitado) panelInvitado.style.display = usuario ? 'none' : '';
+      if (panelUsuario) panelUsuario.style.display = usuario ? '' : 'none';
+      var nombrePanel = document.getElementById('nombre-panel');
+      if (nombrePanel && usuario) nombrePanel.textContent = usuario;
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem('mdt_usuario');
+      window.location.href = 'inicio.html';
+    }
+
+    // ===== PANEL LATERAL DEL CARRITO =====
+    // El carrito ya no está en la página: es un panel que se desliza
+    // desde la derecha al pulsar el botón del encabezado.
+    function abrirCarrito() {
+      document.getElementById('carrito-panel').classList.add('abierto');
+      document.getElementById('carrito-overlay').classList.add('abierto');
+    }
+
+    function cerrarCarrito() {
+      document.getElementById('carrito-panel').classList.remove('abierto');
+      document.getElementById('carrito-overlay').classList.remove('abierto');
+    }
+
+    // Cerrar con la tecla Escape, y abrir si se llega con #carrito
+    // (por ejemplo, desde "Ver carrito" en producto.html).
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape') cerrarCarrito();
+    });
+    if (window.location.hash === '#carrito') abrirCarrito();
+
+    // ===== CARRITO (simulado, guardado en localStorage) =====
+    var carrito = JSON.parse(localStorage.getItem('mdt_carrito') || '[]');
+
+    function guardarCarrito() {
+      localStorage.setItem('mdt_carrito', JSON.stringify(carrito));
+    }
+
+    // Foto del producto: se toma de la tarjeta del catálogo, así al
+    // cambiar las fotos solo se cambian en la tarjeta y en producto.html.
+    function fotoDe(id) {
+      var img = document.querySelector('a[href="producto.html?id=' + id + '"] img');
+      return img ? img.getAttribute('src') : '';
+    }
+
+    // Aviso animado: el carrito ya no se abre solo al agregar.
+    function animarAgregado(nombre) {
+      var aviso = document.getElementById('aviso-carrito');
+      aviso.textContent = '✓ ' + nombre + ' agregado al carrito';
+      aviso.classList.add('visible');
+      clearTimeout(window._avisoTimer);
+      window._avisoTimer = setTimeout(function () {
+        aviso.classList.remove('visible');
+      }, 2500);
+      var boton = document.querySelector('.boton-carrito');
+      boton.classList.remove('agregado');
+      void boton.offsetWidth; // reinicia la animación para poder repetirla
+      boton.classList.add('agregado');
+    }
+
+    function agregarAlCarrito(id, nombre, precio) {
+      var item = carrito.find(function (p) { return p.id === id; });
+      if (item) {
+        item.cantidad += 1;
+        if (!item.foto) item.foto = fotoDe(id);
+      } else {
+        carrito.push({ id: id, nombre: nombre, precio: precio, cantidad: 1, foto: fotoDe(id) });
+      }
+      guardarCarrito();
+      mostrarCarrito();
+      animarAgregado(nombre);
+    }
+
+    function cambiarCantidad(id, cambio) {
+      var item = carrito.find(function (p) { return p.id === id; });
+      if (!item) return;
+      item.cantidad += cambio;
+      if (item.cantidad <= 0) {
+        carrito = carrito.filter(function (p) { return p.id !== id; });
+      }
+      guardarCarrito();
+      mostrarCarrito();
+    }
+
+    function quitarDelCarrito(id) {
+      carrito = carrito.filter(function (p) { return p.id !== id; });
+      guardarCarrito();
+      mostrarCarrito();
+    }
+
+    function vaciarCarrito() {
+      carrito = [];
+      guardarCarrito();
+      mostrarCarrito();
+    }
+
+    function mostrarCarrito() {
+      var lista = document.getElementById('lista-carrito');
+      var totales = document.getElementById('totales');
+      var totalPiezas = 0;
+      var subtotal = 0;
+
+      carrito.forEach(function (item) {
+        totalPiezas += item.cantidad;
+        subtotal += item.precio * item.cantidad;
+      });
+      document.getElementById('contador-carrito').textContent = totalPiezas;
+
+      if (carrito.length === 0) {
+        lista.innerHTML = '<p>Tu carrito está vacío. Agrega un producto para empezar.</p>';
+        totales.style.display = 'none';
+        document.getElementById('checkout').style.display = 'none';
+        return;
+      }
+
+      var html = '';
+      carrito.forEach(function (item) {
+        var foto = item.foto || fotoDe(item.id);
+        html += '<div class="carrito-item">'
+          + (foto ? '<img class="carrito-foto" src="' + foto + '" alt="' + item.nombre + '">' : '')
+          + '<div class="carrito-info"><strong>' + item.nombre + '</strong>'
+          + '<span>$' + item.precio + ' c/u</span></div>'
+          + '<div class="cantidad">'
+          + '<button type="button" onclick="cambiarCantidad(\'' + item.id + '\', -1)">−</button>'
+          + '<span>' + item.cantidad + '</span>'
+          + '<button type="button" onclick="cambiarCantidad(\'' + item.id + '\', 1)">+</button>'
+          + '<button type="button" class="quitar" onclick="quitarDelCarrito(\'' + item.id + '\')">Quitar</button>'
+          + '</div>'
+          + '<div><strong>$' + (item.precio * item.cantidad) + '</strong></div>'
+          + '</div>';
+      });
+      lista.innerHTML = html;
+
+      // Envío gratis desde 2 piezas o $700; si no, $55 (punto medio de $50–$60).
+      var envio = (totalPiezas >= 2 || subtotal >= 700) ? 0 : 55;
+      document.getElementById('subtotal').textContent = '$' + subtotal;
+      document.getElementById('envio-costo').textContent = envio === 0 ? 'Gratis' : '$' + envio;
+      document.getElementById('total').textContent = '$' + (subtotal + envio);
+      totales.style.display = 'block';
+    }
+
+    // ===== COMPRA SIMULADA: pago, dirección y contacto =====
+    // Datos de ejemplo (registro inventado). Si el usuario guardó sus
+    // datos con el checkbox, se usan esos en vez del ejemplo.
+    var DATOS_DEMO = {
+      nombre: 'Adriana',
+      correo: 'adri09@gmail.com',
+      telefono: '55 1234 5678',
+      calle: 'Av. calle 123',
+      colonia: 'Centro',
+      ciudad: 'Tlalnepantla',
+      cp: '54000',
+      metodo: 'TDD',
+      tarjeta: '4242 4242 4242 4242',
+      vencimiento: '12/28',
+      cvv: '123'
+    };
+
+    function metodoSeleccionado() {
+      var elegido = document.querySelector('input[name="metodo-pago"]:checked');
+      return elegido ? elegido.value : 'Tarjeta';
+    }
+
+    function actualizarMetodoPago() {
+      var esTarjeta = metodoSeleccionado() === 'Tarjeta';
+      document.getElementById('datos-tarjeta').style.display = esTarjeta ? 'block' : 'none';
+    }
+
+    function cargarDatosCheckout() {
+      var datos = JSON.parse(localStorage.getItem('mdt_datos_envio') || 'null') || DATOS_DEMO;
+      document.getElementById('ck-nombre').value = datos.nombre || '';
+      document.getElementById('ck-correo').value = datos.correo || usuario;
+      document.getElementById('ck-telefono').value = datos.telefono || '';
+      document.getElementById('ck-calle').value = datos.calle || '';
+      document.getElementById('ck-colonia').value = datos.colonia || '';
+      document.getElementById('ck-ciudad').value = datos.ciudad || '';
+      document.getElementById('ck-cp').value = datos.cp || '';
+      document.getElementById('ck-tarjeta').value = datos.tarjeta || '';
+      document.getElementById('ck-vencimiento').value = datos.vencimiento || '';
+      document.getElementById('ck-cvv').value = datos.cvv || '';
+      var radios = document.querySelectorAll('input[name="metodo-pago"]');
+      radios.forEach(function (r) { r.checked = (r.value === (datos.metodo || 'Tarjeta')); });
+      actualizarMetodoPago();
+    }
+
+    // Borra los datos guardados con el checkbox y vuelve a llenar el
+    // formulario con DATOS_DEMO. Sin esto, cambiar DATOS_DEMO en el
+    // código no se veía en la página porque lo guardado tenía prioridad.
+    function restablecerDatosEjemplo() {
+      localStorage.removeItem('mdt_datos_envio');
+      document.getElementById('ck-guardar').checked = false;
+      cargarDatosCheckout();
+    }
+
+    function mostrarCheckout() {
+      if (carrito.length === 0) return;
+      cargarDatosCheckout();
+      document.getElementById('checkout-total').textContent = document.getElementById('total').textContent;
+      document.getElementById('totales').style.display = 'none';
+      document.getElementById('checkout').style.display = 'block';
+      document.getElementById('checkout-error').style.display = 'none';
+    }
+
+    function volverAlCarrito() {
+      document.getElementById('checkout').style.display = 'none';
+      if (carrito.length > 0) document.getElementById('totales').style.display = 'block';
+    }
+
+    function soloDigitos(texto) {
+      return (texto || '').replace(/\D/g, '');
+    }
+
+    function confirmarCompra() {
+      if (carrito.length === 0) return;
+      var error = document.getElementById('checkout-error');
+      var problema = '';
+      var nombre = document.getElementById('ck-nombre').value.trim();
+      var correo = document.getElementById('ck-correo').value.trim();
+      var telefono = soloDigitos(document.getElementById('ck-telefono').value);
+      var calle = document.getElementById('ck-calle').value.trim();
+      var colonia = document.getElementById('ck-colonia').value.trim();
+      var ciudad = document.getElementById('ck-ciudad').value.trim();
+      var cp = document.getElementById('ck-cp').value.trim();
+      var metodo = metodoSeleccionado();
+      if (!nombre) problema = 'Escribe tu nombre completo.';
+      else if (correo.indexOf('@') === -1) problema = 'Escribe un correo válido.';
+      else if (telefono.length < 10) problema = 'Escribe un teléfono de 10 dígitos.';
+      else if (!calle || !colonia || !ciudad) problema = 'Completa tu dirección de envío.';
+      else if (!/^\d{5}$/.test(cp)) problema = 'El código postal debe tener 5 dígitos.';
+      else if (metodo === 'Tarjeta' && soloDigitos(document.getElementById('ck-tarjeta').value).length !== 16) problema = 'La tarjeta debe tener 16 dígitos.';
+      else if (metodo === 'Tarjeta' && !/^\d{2}\/\d{2}$/.test(document.getElementById('ck-vencimiento').value.trim())) problema = 'El vencimiento debe ser MM/AA.';
+      else if (metodo === 'Tarjeta' && soloDigitos(document.getElementById('ck-cvv').value).length < 3) problema = 'El CVV debe tener 3 o 4 dígitos.';
+      if (problema) {
+        error.textContent = problema;
+        error.style.display = 'block';
+        error.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      error.style.display = 'none';
+
+      // Guardar los datos solo si el usuario lo pidió.
+      if (document.getElementById('ck-guardar').checked) {
+        localStorage.setItem('mdt_datos_envio', JSON.stringify({
+          nombre: nombre, correo: correo,
+          telefono: document.getElementById('ck-telefono').value.trim(),
+          calle: calle, colonia: colonia, ciudad: ciudad, cp: cp,
+          metodo: metodo,
+          tarjeta: document.getElementById('ck-tarjeta').value.trim(),
+          vencimiento: document.getElementById('ck-vencimiento').value.trim(),
+          cvv: document.getElementById('ck-cvv').value.trim()
+        }));
+      }
+
+      var total = document.getElementById('total').textContent;
+      var folio = 'MDT-' + Math.floor(1000 + Math.random() * 9000);
+
+      // Guardar el pedido simulado para poder seguirlo por su folio
+      // en la sección "Seguimiento de pedido".
+      var subtotalCompra = 0, piezasCompra = 0;
+      carrito.forEach(function (item) { subtotalCompra += item.precio * item.cantidad; piezasCompra += item.cantidad; });
+      var envioCompra = (piezasCompra >= 2 || subtotalCompra >= 700) ? 0 : 55;
+      var pedidos = cargarPedidos();
+      pedidos.push({
+        folio: folio,
+        fecha: new Date().toISOString().slice(0, 10),
+        nombre: nombre,
+        correo: correo,
+        items: carrito.map(function (item) { return { nombre: item.nombre, precio: item.precio, cantidad: item.cantidad }; }),
+        subtotal: subtotalCompra,
+        envio: envioCompra,
+        total: subtotalCompra + envioCompra,
+        metodo: metodo,
+        estado: 'Recibido'
+      });
+      guardarPedidos(pedidos);
+      var confirmacion = document.getElementById('confirmacion');
+      confirmacion.style.display = 'block';
+      confirmacion.innerHTML = '<strong>¡Compra realizada con éxito!</strong>'
+        + '<p>Folio: ' + folio + '</p>'
+        + '<p>Total pagado: ' + total + '</p>'
+        + '<p>Método de pago: ' + metodo + '</p>'
+        + '<p>Envío a: ' + calle + ', ' + colonia + ', ' + ciudad + ' ' + cp + '</p>'
+        + '<p>Confirmación enviada a ' + correo + '.</p>'
+        + '<p>Gracias por tu compra, ' + nombre + '.</p>'
+        + '<p>Sigue tu pedido con este folio en la sección “Seguimiento de pedido”.</p>';
+      vaciarCarrito();
+      confirmacion.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ===== PEDIDOS SIMULADOS (para el seguimiento) =====
+    // Cada compra simulada guarda su pedido con su folio. Si aún no
+    // hay ninguno, se siembra un pedido de ejemplo (MDT-0001) para
+    // poder probar el seguimiento sin comprar.
+    function cargarPedidos() {
+      return JSON.parse(localStorage.getItem('mdt_pedidos') || '[]');
+    }
+    function guardarPedidos(pedidos) {
+      localStorage.setItem('mdt_pedidos', JSON.stringify(pedidos));
+    }
+    if (cargarPedidos().length === 0) {
+      guardarPedidos([{
+        folio: 'MDT-0001',
+        fecha: new Date().toISOString().slice(0, 10),
+        nombre: 'Adriana',
+        items: [
+          { nombre: 'Termo Owala Rose Quartz', precio: 290, cantidad: 1 },
+          { nombre: 'Chamarra deportiva Alo Yoga Failsafe', precio: 350, cantidad: 1 }
+        ],
+        subtotal: 640,
+        envio: 0,
+        total: 640,
+        metodo: 'Tarjeta',
+        estado: 'En camino'
+      }]);
+    }
+
+    var ESTADOS_PEDIDO = ['Recibido', 'Preparando', 'En camino', 'Entregado'];
+
+    // ===== BARRA QUE SE ESCONDE AL BAJAR Y VUELVE AL SUBIR =====
+    // Al bajar, la barra se desliza hacia arriba; al subir, vuelve.
+    // El z-index del encabezado (base.css) evita además que las
+    // imágenes de la portada y de los productos se pinten encima.
+    var ultimoScroll = window.scrollY || 0;
+    var barra = document.querySelector('header');
+    if (barra) {
+      window.addEventListener('scroll', function () {
+        var actual = window.scrollY || 0;
+        if (Math.abs(actual - ultimoScroll) < 5) return;
+        if (actual > ultimoScroll && actual > 80) {
+          barra.classList.add('oculto');
+        } else if (actual < ultimoScroll) {
+          barra.classList.remove('oculto');
+        }
+        ultimoScroll = actual;
+      }, { passive: true });
+    }
+
+    mostrarCarrito();
+    actualizarCuenta();
+  </script>
+</body>
+</html>

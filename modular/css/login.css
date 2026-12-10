@@ -1,0 +1,80 @@
+/* ============================================================
+   Mucho de Todo — login.css
+   Solo lo propio del inicio de sesión (index.html).
+   Se carga después de base.css, así que sus reglas mandan
+   sobre las de base cuando dicen lo contrario.
+   ============================================================ */
+
+body {
+  background: var(--color-fondo);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* En el login el contenido va centrado en la pantalla */
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  max-width: none;
+  margin: 0;
+}
+
+footer { padding: 1rem; margin-top: 0; }
+
+.login {
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+}
+.login h1 { font-size: 1.8rem; text-align: center; }
+.login p { text-align: center; margin: .5rem 0 1.5rem; }
+
+label { display: block; margin-top: 1rem; font-weight: bold; }
+input {
+  width: 100%;
+  padding: .7rem;
+  margin-top: .3rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font: inherit;
+}
+
+button {
+  width: 100%;
+  margin-top: 1.5rem;
+  background: var(--color-acento);
+  color: #fff;
+  border: none;
+  padding: .8rem;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover { opacity: .9; }
+
+.error {
+  display: none;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  border-radius: 8px;
+  padding: .7rem;
+  margin-top: 1rem;
+}
+
+.demo {
+  background: var(--color-fondo);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  font-size: .95rem;
+}
+.demo code { background: #e5e7eb; padding: .1rem .4rem; border-radius: 4px; }

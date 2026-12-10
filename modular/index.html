@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión — Mucho de Todo</title>
+  <meta name="description" content="Inicia sesión en Mucho de Todo, tu tienda virtual local de termos, mochilas y ropa deportiva.">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <main>
+    <div class="login">
+      <h1>Mucho de Todo</h1>
+      <p>Inicia sesión para entrar a la tienda</p>
+
+      <!--
+        INICIO DE SESIÓN SIMULADO
+        No hay servidor ni base de datos: el usuario y la contraseña
+        de demostración están en el JavaScript de abajo (USUARIO_DEMO).
+        Para cambiarlos, edita esas dos líneas.
+        Al entrar, se guarda el nombre en localStorage (vale para todas las pestañas) y se abre inicio.html.
+      -->
+      <form id="form-login">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" placeholder="tu@correo.com" required>
+
+        <label for="contrasena">Contraseña</label>
+        <input id="contrasena" name="contrasena" type="password" placeholder="Tu contraseña" required>
+
+        <div class="error" id="error">Correo o contraseña incorrectos. Usa la cuenta de demostración de abajo.</div>
+
+        <button type="submit">Entrar a la tienda</button>
+      </form>
+
+      <div class="demo">
+        <strong>Cuenta de demostración</strong><br>
+        Correo: <code>demo@muchodetodo.mx</code><br>
+        Contraseña: <code>1234</code>
+      </div>
+      <p style="margin-top: 1rem; font-size: .9rem;">¿No tienes cuenta? <a href="registro.html">Crea una aquí</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="pie-redes">
+      <span>Síguenos:</span>
+      <a href="https://www.instagram.com/muchodetodo" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/muchodetodo" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@muchodetodo" target="_blank" rel="noopener">TikTok</a>
+    </div>
+    <p><a class="boton boton-legal" href="legal.html" target="_blank" rel="noopener">Legales y privacidad</a></p>
+    <p class="enlaces-legales">
+      <a href="legal.html#aviso" target="_blank" rel="noopener">Aviso de privacidad</a> ·
+      <a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a> ·
+      <a href="legal.html#devoluciones" target="_blank" rel="noopener">Políticas de compra o devolución</a> ·
+      <a href="legal.html#datos" target="_blank" rel="noopener">Tratamiento de datos personales</a>
+    </p>
+    <p>© 2026 Mucho de Todo — Tlalnepantla y zona norte</p>
+  </footer>
+
+  <script>
+    // Usuario de demostración. Cámbialo aquí si quieres otro.
+    var USUARIO_DEMO = 'demo@muchodetodo.mx';
+    var CONTRASENA_DEMO = '1234';
+
+    document.getElementById('form-login').addEventListener('submit', function (evento) {
+      evento.preventDefault();
+      var correo = document.getElementById('correo').value.trim();
+      var contrasena = document.getElementById('contrasena').value;
+
+      // Cuentas creadas en registro.html, guardadas solo en este
+      // navegador (simulación). La cuenta demo sigue funcionando.
+      var usuarios = JSON.parse(localStorage.getItem('mdt_usuarios') || '{}');
+      var esDemo = correo === USUARIO_DEMO && contrasena === CONTRASENA_DEMO;
+      var esRegistrado = usuarios[correo] && usuarios[correo].contrasena === contrasena;
+      if (esDemo || esRegistrado) {
+        // Guardar la sesión en este navegador (vale para todas las pestañas) y entrar a la tienda.
+        localStorage.setItem('mdt_usuario', correo);
+        window.location.href = 'inicio.html';
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del producto — Mucho de Todo</title>
+  <meta name="description" content="Detalle del producto en Mucho de Todo, tienda virtual local.">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/producto.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="marca" href="inicio.html">Mucho de Todo</a>
+      <div class="nav-paginas">
+        <a class="boton-nav" href="inicio.html">Inicio</a>
+        <a class="boton-nav activo" href="catalogo.html">Catálogo</a>
+        <a class="boton-nav" href="contacto.html">Contacto</a>
+      </div>
+      <div class="nav-derecha">
+        <a class="boton-carrito" href="catalogo.html#carrito">Carrito</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- El contenido se llena con JavaScript según el ?id= de la dirección.
+         Ejemplo: producto.html?id=rose -->
+    <section class="detalle" id="detalle">
+      <img id="foto" src="" alt="">
+      <div>
+        <span class="tag" id="categoria"></span>
+        <h1 id="nombre"></h1>
+        <p class="price" id="precio"></p>
+        <p class="stock" id="stock"></p>
+        <p id="descripcion"></p>
+        <ul id="detalles"></ul>
+        <p><strong>Envío:</strong> local $50–$60, gratis desde 2 piezas o $700. Zonas: Tlalnepantla, El Rosario, Los Reyes, Atizapán y Naucalpan.</p>
+        <p><strong>Pago:</strong> Mercado Pago o transferencia.</p>
+
+        <div class="cantidad">
+          <span>Cantidad:</span>
+          <button type="button" onclick="cambiarCantidadDetalle(-1)">−</button>
+          <span id="cantidad">1</span>
+          <button type="button" onclick="cambiarCantidadDetalle(1)">+</button>
+        </div>
+
+        <button class="boton" type="button" onclick="agregarDesdeDetalle()">Agregar al carrito</button>
+        <a class="boton boton-secundario" href="catalogo.html#carrito">Ver carrito</a>
+
+      </div>
+    </section>
+
+    <section class="relacionados">
+      <h2>Otros productos</h2>
+      <div id="otros"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="pie-redes">
+      <span>Síguenos:</span>
+      <a href="https://www.instagram.com/muchodetodo" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/muchodetodo" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@muchodetodo" target="_blank" rel="noopener">TikTok</a>
+    </div>
+    <p><a class="boton boton-legal" href="legal.html" target="_blank" rel="noopener">Legales y privacidad</a></p>
+    <p class="enlaces-legales">
+      <a href="legal.html#aviso" target="_blank" rel="noopener">Aviso de privacidad</a> ·
+      <a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a> ·
+      <a href="legal.html#devoluciones" target="_blank" rel="noopener">Políticas de compra o devolución</a> ·
+      <a href="legal.html#datos" target="_blank" rel="noopener">Tratamiento de datos personales</a>
+    </p>
+    <p>© 2026 Mucho de Todo — Tlalnepantla y zona norte</p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp: abre el chat con la tienda -->
+  <a class="whatsapp-flotante" href="https://wa.me/525525750330?text=Hola%20Mucho%20de%20Todo%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20producto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
+
+  <div class="aviso-carrito" id="aviso-carrito" role="status"></div>
+
+  <script>
+    // Catálogo: mismo id, nombre y precio que en catalogo.html.
+    // Para cambiar un detalle, edita aquí su descripción o sus datos.
+    var PRODUCTOS = {
+      'rose': { nombre: 'Termo Owala Rose Quartz', categoria: 'Termo · 32 oz', precio: 290, foto: 'img/termo-rose.jpg', descripcion: 'Termo de uso diario, ideal para llevarlo a la escuela, al trabajo o al gym.', detalles: ['Tamaño: 32 oz', 'Color: Rose Quartz', 'En stock'] },
+      'blue': { nombre: 'Termo Owala Blue Jay', categoria: 'Termo · 32 oz', precio: 290, foto: 'img/termo-blue.jpg', descripcion: 'Termo de uso diario, ideal para llevarlo a la escuela, al trabajo o al gym.', detalles: ['Tamaño: 32 oz', 'Color: Blue Jay', 'En stock'] },
+      'peachy': { nombre: 'Termo Owala Peachy Keen', categoria: 'Termo · 24 oz', precio: 250, foto: 'img/termo-peachy.jpg', descripcion: 'Termo de uso diario, ideal para llevarlo a la escuela, al trabajo o al gym.', detalles: ['Tamaño: 24 oz', 'Color: Peachy Keen', 'En stock'] },
+      'toy': { nombre: 'Termo Owala Toy Story', categoria: 'Termo · 24 oz', precio: 260, foto: 'img/termo-toy.jpg', descripcion: 'Termo de uso diario, ideal para llevarlo a la escuela, al trabajo o al gym.', detalles: ['Tamaño: 24 oz', 'Diseño: Toy Story', 'En stock'] },
+      'alo-duffel': { nombre: 'Bolsa Alo Yoga Duffel', categoria: 'Bolsa', precio: 450, foto: 'img/bolsa-alo-duffel.jpg', descripcion: 'Bolsa para gym o viaje, con espacio para lo que usas todos los días.', detalles: ['Uso: gym o viaje', 'En stock'] },
+      'kipling-seoul': { nombre: 'Mochila Kipling Seoul', categoria: 'Mochila', precio: 450, foto: 'img/mochila-kipling-seoul.jpg', descripcion: 'Mochila escolar para llevar tus cosas a la prepa o a la universidad.', detalles: ['Uso: escolar', 'En stock'] },
+      'art-mini': { nombre: 'Bolsa Kipling Art Mini azul', categoria: 'Bolsa', precio: 400, foto: 'img/bolsa-art-mini.jpg', descripcion: 'Bolsa pequeña en color azul, práctica para el día a día.', detalles: ['Color: azul', 'En stock'] },
+      'chamarra': { nombre: 'Chamarra deportiva Alo Yoga Failsafe', categoria: 'Ropa deportiva · Mujer S–M–L', precio: 350, foto: 'img/chamarra.jpg', descripcion: 'Chamarra deportiva con fit para mujer, para entrenar o para el día a día.', detalles: ['Tallas: S, M y L', 'Fit para mujer', 'En stock'] }
+    };
+
+    var params = new URLSearchParams(window.location.search);
+    var id = params.get('id');
+    var producto = PRODUCTOS[id];
+    var cantidad = 1;
+
+    if (!producto) {
+      document.getElementById('detalle').innerHTML = '<div><h1>Producto no encontrado</h1><p>Vuelve a la tienda y elige un producto del catálogo.</p><a class="boton" href="catalogo.html">Volver a la tienda</a></div>';
+    } else {
+      document.title = producto.nombre + ' — Mucho de Todo';
+      document.getElementById('foto').src = producto.foto;
+      document.getElementById('foto').alt = producto.nombre;
+      document.getElementById('categoria').textContent = producto.categoria;
+      document.getElementById('nombre').textContent = producto.nombre;
+      document.getElementById('precio').textContent = '$' + producto.precio;
+      document.getElementById('stock').textContent = 'En stock';
+      document.getElementById('descripcion').textContent = producto.descripcion;
+      document.getElementById('detalles').innerHTML = producto.detalles.map(function (d) {
+        return '<li>' + d + '</li>';
+      }).join('');
+
+      var otros = '';
+      Object.keys(PRODUCTOS).forEach(function (key) {
+        if (key !== id) {
+          otros += '<a href="producto.html?id=' + key + '" target="_blank" rel="noopener">' + PRODUCTOS[key].nombre + ' — $' + PRODUCTOS[key].precio + '</a>';
+        }
+      });
+      document.getElementById('otros').innerHTML = otros;
+    }
+
+    function cambiarCantidadDetalle(cambio) {
+      cantidad = Math.max(1, cantidad + cambio);
+      document.getElementById('cantidad').textContent = cantidad;
+    }
+
+    function agregarDesdeDetalle() {
+      if (!producto) return;
+      var carrito = JSON.parse(localStorage.getItem('mdt_carrito') || '[]');
+      var item = carrito.find(function (p) { return p.id === id; });
+      if (item) {
+        item.cantidad += cantidad;
+        if (!item.foto) item.foto = producto.foto;
+      } else {
+        carrito.push({ id: id, nombre: producto.nombre, precio: producto.precio, cantidad: cantidad, foto: producto.foto });
+      }
+      localStorage.setItem('mdt_carrito', JSON.stringify(carrito));
+      var aviso = document.getElementById('aviso-carrito');
+      aviso.textContent = '✓ ' + cantidad + ' × ' + producto.nombre + ' agregado al carrito';
+      aviso.classList.add('visible');
+      clearTimeout(window._avisoTimer);
+      window._avisoTimer = setTimeout(function () {
+        aviso.classList.remove('visible');
+      }, 2500);
+    }
+    // ===== BARRA QUE SE ESCONDE AL BAJAR Y VUELVE AL SUBIR =====
+    // Al bajar, la barra se desliza hacia arriba; al subir, vuelve.
+    // El z-index del encabezado (base.css) evita además que las
+    // imágenes de la portada y de los productos se pinten encima.
+    var ultimoScroll = window.scrollY || 0;
+    var barra = document.querySelector('header');
+    if (barra) {
+      window.addEventListener('scroll', function () {
+        var actual = window.scrollY || 0;
+        if (Math.abs(actual - ultimoScroll) < 5) return;
+        if (actual > ultimoScroll && actual > 80) {
+          barra.classList.add('oculto');
+        } else if (actual < ultimoScroll) {
+          barra.classList.remove('oculto');
+        }
+        ultimoScroll = actual;
+      }, { passive: true });
+    }
+
+  </script>
+</body>
+</html>
